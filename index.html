@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Web Developer | Interactive 3D Portfolio</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link href="https://unpkg.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <nav>
+        <a href="#home" class="logo">DEV<span>PRO.</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#portfolio">Projects</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-right">
+            <div class="badge"><i class="fas fa-bolt"></i> Available for Freelance Projects</div>
+            <h1>Building Future-Ready <span>3D & Interactive</span> Websites</h1>
+            <div class="typing-text">I am a <span id="typed"></span></div>
+            <p>I craft high-converting, ultra-modern websites with smooth animations, responsive layouts, and clean code that help businesses stand out and impress clients.</p>
+            <div class="btn-group">
+                <a href="#portfolio" class="btn-primary">View My Work</a>
+                <a href="#contact" class="btn-outline">Hire Me Now</a>
+            </div>
+        </div>
+
+        <div class="hero-3d-box" data-tilt data-tilt-max="12" data-tilt-speed="400" data-aos="fade-left">
+            <div class="avatar-ring">
+                <img src="https://unsplash.com" alt="Developer Profile">
+            </div>
+            <h3>Alex Rahman</h3>
+            <p>Full-Stack Web & UI/UX Specialist</p>
+            <div class="stats-mini">
+                <div>
+                    <h4>50+</h4>
+                    <span>Projects</span>
+                </div>
+                <div>
+                    <h4>100%</h4>
+                    <span>Satisfaction</span>
+                </div>
+                <div>
+                    <h4>3+ Yrs</h4>
+                    <span>Experience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-title" data-aos="fade-up">
+            <h2>My Premium <span>Services</span></h2>
+            <p>Complete web solutions tailored to grow your brand and business</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-tilt data-aos="zoom-in" data-aos-delay="100">
+                <div class="service-icon"><i class="fas fa-cube"></i></div>
+                <h3>3D Animated Websites</h3>
+                <p>Interactive web experiences with modern CSS3, particle physics, and smooth scroll animations that captivate visitors.</p>
+            </div>
+            <div class="service-card" data-tilt data-aos="zoom-in" data-aos-delay="200">
+                <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+                <h3>E-Commerce Solutions</h3>
+                <p>Full-featured online stores with product filtering, cart management, and local/international payment integration.</p>
+            </div>
+            <div class="service-card" data-tilt data-aos="zoom-in" data-aos-delay="300">
+                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Responsive UI/UX Design</h3>
+                <p>Pixel-perfect designs that look stunning on mobile phones, tablets, laptops, and large desktop monitors.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Technical <span>Expertise</span></h2>
+            <p>Tools and technologies I use to bring ideas to life</p>
+        </div>
+        <div class="skills-container">
+            <div class="skill-box" data-aos="fade-right">
+                <div class="skill-info"><span>HTML5 / CSS3 / Tailwind</span><span>95%</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 95%;"></div></div>
+            </div>
+            <div class="skill-box" data-aos="fade-left">
+                <div class="skill-info"><span>JavaScript (ES6+) & Animations</span><span>90%</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-box" data-aos="fade-right">
+                <div class="skill-info"><span>React / Next.js</span><span>85%</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-box" data-aos="fade-left">
+                <div class="skill-info"><span>UI/UX & 3D Web Design</span><span>92%</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 92%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Featured <span>Projects</span></h2>
+            <p>Click on any category or inspect project details</p>
+        </div>
+
+        <div class="filter-buttons" data-aos="fade-up">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">All Work</button>
+            <button class="filter-btn" onclick="filterProjects('ecommerce', this)">E-Commerce</button>
+            <button class="filter-btn" onclick="filterProjects('business', this)">Business</button>
+            <button class="filter-btn" onclick="filterProjects('interactive', this)">3D & Interactive</button>
+        </div>
+
+        <div class="portfolio-grid"></div>
+    </section>
+    <section id="reviews">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Client <span>Testimonials</span></h2>
+            <p>What international and local clients say about my work</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card" data-aos="fade-up">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Amazing work! The animations and electro-blue theme made our brand look like a million-dollar tech company. Delivered right on time."</p>
+                <div class="client-info">
+                    <h4>David Miller</h4>
+                    <span>CEO, TechFlow USA</span>
+                </div>
+            </div>
+            <div class="review-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Super responsive on mobile and desktop. My customers love how smooth the website feels. Highly recommended for any modern web project!"</p>
+                <div class="client-info">
+                    <h4>Tanvir Ahmed</h4>
+                    <span>Founder, UrbanStore BD</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Let's Work <span>Together</span></h2>
+            <p>Have a project in mind? Send a message directly</p>
+        </div>
+        <div class="contact-wrapper" data-aos="zoom-in">
+            <div class="contact-details">
+                <h3>Get In Touch</h3>
+                <p>Ready to start your website? Reach out via email, WhatsApp, or fill out the quick form.</p>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <span>contact@yourportfolio.com</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h4>Phone / WhatsApp</h4>
+                        <span>+880 1700-000000</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Location</h4>
+                        <span>Dhaka, Bangladesh (Available Worldwide)</span>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="submitForm(event)">
+                <input type="text" placeholder="Your Full Name" required>
+                <input type="email" placeholder="Your Email Address" required>
+                <input type="text" placeholder="Project Type (e.g., E-Commerce, Portfolio)" required>
+                <textarea rows="4" placeholder="Write your project details..." required></textarea>
+                <button type="submit" class="btn-primary" style="width: 100%;">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2026 DEVPRO Portfolio. All Rights Reserved.</p>
+        <div style="margin-top: 15px;">
+            <button onclick="openAdminLogin()" style="background: rgba(0,243,255,0.1); border: 1px solid #00f3ff; color: #00f3ff; padding: 6px 15px; border-radius: 6px; cursor: pointer; font-size: 12px;">
+                <i class="fas fa-user-shield"></i> Admin Panel
+            </button>
+        </div>
+    </footer>
+
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" style="color: var(--electro-blue); margin-bottom: 15px; font-size: 24px;">Project Title</h3>
+            <p id="modalDesc" style="color: var(--text-gray); line-height: 1.7; margin-bottom: 25px;">Project Description</p>
+            <button class="btn-primary" onclick="closeModal()">Close Preview</button>
+        </div>
+    </div>
+
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <span class="close-modal" onclick="closeAdminLogin()">&times;</span>
+            <h3 style="color: var(--electro-blue); margin-bottom: 15px;"><i class="fas fa-lock"></i> Admin Access</h3>
+            <input type="password" id="adminPassInput" placeholder="Enter Admin Password (admin123)" class="admin-input">
+            <button class="btn-primary" style="width: 100%;" onclick="checkAdminLogin()">Login to Dashboard</button>
+        </div>
+    </div>
+
+    <div class="modal" id="adminDashboardModal">
+        <div class="modal-content admin-dashboard-box">
+            <span class="close-modal" onclick="closeAdminDashboard()">&times;</span>
+            <div class="admin-header">
+                <h2 style="color: var(--electro-blue);"><i class="fas fa-sliders-h"></i> Portfolio Admin Panel</h2>
+                <button onclick="resetAllData()" class="btn-danger">Reset Default</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchAdminTab('profileTab', this)">Profile & Hero</button>
+                <button class="tab-btn" onclick="switchAdminTab('projectTab', this)">Manage Projects</button>
+                <button class="tab-btn" onclick="switchAdminTab('contactTab', this)">Contact & Password</button>
+            </div>
+
+            <div id="profileTab" class="admin-tab-content">
+                <label>Your Name:</label>
+                <input type="text" id="editName" class="admin-input">
+                <label>Role / Subtitle:</label>
+                <input type="text" id="editRole" class="admin-input">
+                <label>Profile Image URL:</label>
+                <input type="text" id="editAvatar" class="admin-input">
+                <label>Hero Bio Text:</label>
+                <textarea id="editBio" rows="3" class="admin-input"></textarea>
+                <button class="btn-primary" onclick="saveProfileSettings()">Save Profile Changes</button>
+            </div>
+
+            <div id="projectTab" class="admin-tab-content" style="display: none;">
+                <h4 style="color: var(--electro-blue); margin-bottom: 10px;">Add New Project</h4>
+                <input type="text" id="newProjTitle" placeholder="Project Title" class="admin-input">
+                <select id="newProjCat" class="admin-input">
+                    <option value="ecommerce">E-Commerce</option>
+                    <option value="business">Business</option>
+                    <option value="interactive">3D & Interactive</option>
+                </select>
+                <input type="text" id="newProjImg" placeholder="Image URL (Unsplash or direct link)" class="admin-input">
+                <textarea id="newProjDesc" rows="2" placeholder="Project Details" class="admin-input"></textarea>
+                <button class="btn-primary" onclick="addNewProject()">+ Add Project</button>
+
+                <h4 style="color: var(--electro-blue); margin: 20px 0 10px;">Existing Projects</h4>
+                <div id="adminProjectList"></div>
+            </div>
+
+            <div id="contactTab" class="admin-tab-content" style="display: none;">
+                <label>Email Address:</label>
+                <input type="email" id="editEmail" class="admin-input">
+                <label>Phone / WhatsApp:</label>
+                <input type="text" id="editPhone" class="admin-input">
+                <label>Location:</label>
+                <input type="text" id="editLocation" class="admin-input">
+                <label>New Admin Password:</label>
+                <input type="text" id="editAdminPass" placeholder="Leave blank to keep current" class="admin-input">
+                <button class="btn-primary" onclick="saveContactSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://jsdelivr.net"></script>
+    <script src="https://unpkg.com"></script>
+    <script src="https://unpkg.com"></script>
+    <script src="https://cloudflare.com"></script>
+    <script src="script.js"></script>
+</body>
+</html>
